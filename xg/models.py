@@ -16,4 +16,3 @@ def get_xg(shots: pd.DataFrame)-> pd.DataFrame:
     grid = grid.sort_values("xg", ascending=False)
     print(grid)
     return grid
-

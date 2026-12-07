@@ -9,7 +9,4 @@ df = load_all_shots()
 shots = create_table(df)
 get_cells(shots)
 
-
 xg = get_xg(shots)
-
-
