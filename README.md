@@ -11,3 +11,7 @@ may be worth factoring in.
 
 
 - Uses StatsBomb (https://github.com/hudl/open-data) as the database for stats
+
+
+First draft: Uses a grid of 2x2 squares and uses shots taken from each square to find the chance of scoring  
+from that square

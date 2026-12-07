@@ -3,7 +3,7 @@ import json
 import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-OPEN_DATA = Path(__file__).resolve().parent.parent / "open-data"
+OPEN_DATA = Path(__file__).resolve().parent.parent / "open-data" / "data"
 
 def read_json(path: Path):
     with open(path, encoding="utf-8") as f:
@@ -25,3 +25,9 @@ def load_shots(competition_id: int, season_id: int) -> pd.DataFrame:
         events = read_json(OPEN_DATA / "events" / f"{m['match_id']}.json")
         shots += [e for e in events if e["type"]["name"] == "Shot"]
     return pd.json_normalize(shots)
+
+def load_all_shots() -> pd.DataFrame:
+    frames = []
+    for file in DATA_DIR.glob("*.pkl"):
+        frames.append(pd.read_pickle(file))
+    return pd.concat(frames, ignore_index=True)

@@ -1,8 +1,10 @@
 from xg.data import load_shots, get_ids, DATA_DIR
 
 DATASETS = {
-    "Premier League": ["2015/2016", "2016/2017", "2018/2019", "2019/2020"],
-    "La Liga": ["2015/2016", "2016/2017", "2018/2019", "2019/2020"],
+    "Premier League": ["2015/2016",],
+    "La Liga": ["2015/2016",],
+    "Serie A": ["2015/2016",],
+    "Ligue 1": ["2015/2016",],
 }
 
 for competition, seasons in DATASETS.items():
