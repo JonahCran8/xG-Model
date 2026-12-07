@@ -1,16 +1,16 @@
 from pathlib import Path
-import warnings
+import json
 import pandas as pd
-from statsbombpy import sb
-from statsbombpy.api_client import NoAuthWarning
-
-warnings.simplefilter("ignore", NoAuthWarning)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+OPEN_DATA = DATA_DIR / "open-data" / "data"
 
+def read_json(path: Path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 def get_ids(competition: str, season: str) -> tuple[int, int]:
-    comps = sb.competitions()
+    comps = pd.DataFrame(read_json(OPEN_DATA / "competitions.json"))
     row = comps[(comps.competition_name == competition) &
                 (comps.season_name == season)]
     if row.empty:
@@ -18,10 +18,10 @@ def get_ids(competition: str, season: str) -> tuple[int, int]:
     return int(row.competition_id.iloc[0]), int(row.season_id.iloc[0])
 
 
-def download_shots(competition_id: int, season_id: int) -> pd.DataFrame:
-    matches = sb.matches(competition_id=competition_id, season_id=season_id)
+def load_shots(competition_id: int, season_id: int) -> pd.DataFrame:
+    matches = read_json(OPEN_DATA / "matches" / str(competition_id) / f"{season_id}.json")
     shots = []
-    for match_id in matches.match_id:
-        ev = sb.events(match_id=match_id)
-        shots.append(ev[ev.type == "Shot"])
-    return pd.concat(shots, ignore_index=True)
+    for m in matches:
+        events = read_json(OPEN_DATA / "events" / f"{m['match_id']}.json")
+        shots += [e for e in events if e["type"]["name"] == "Shot"]
+    return pd.json_normalize(shots)
