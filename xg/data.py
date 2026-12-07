@@ -3,7 +3,7 @@ import json
 import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-OPEN_DATA = DATA_DIR / "open-data" / "data"
+OPEN_DATA = Path(__file__).resolve().parent.parent / "open-data"
 
 def read_json(path: Path):
     with open(path, encoding="utf-8") as f:
