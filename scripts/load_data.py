@@ -5,20 +5,11 @@ DATASETS = {
     "La Liga": ["2015/2016"]
 }
 
-DATA_DIR.mkdir(exist_ok=True)
-
-for competition, seasons in DATASETS.items():
-    for season in seasons:
+for competition in DATASETS:
+    for season in DATASETS[competition]:
         comp_id, season_id = get_ids(competition, season)
-        #Store file name as the competition and season, replacing spaces with '_', and '/' with '-'
-        filename = f"{competition}_{season}".replace(" ", "_").replace("/", "-") + ".pkl"
-        df = load_shots(comp_id, season_id)
-        #Store the path in the data folder
+        filename = f"{competition}_{season}".replace(" ", "_").replace("/", "_") + ".pkl"
         path = DATA_DIR / filename
+        df = load_shots(comp_id, season_id)
         df.to_pickle(path)
-
-comp_id, season_id = get_ids("Premier League", "2015/2016")
-df = load_shots(comp_id, season_id)
-
-df.to_pickle(DATA_DIR / "shots.pkl")
-print(len(df), "shots saved")
+        print(len(df), "shots saved to", filename)
